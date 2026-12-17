@@ -1,6 +1,6 @@
 // Cinema, archive and their links. #film-<id> and #archive can be shared, and the back button closes them.
 import { $, $$, calm, morph } from "./motion.js";
-import { shown, clock, driveId } from "./media.js";
+import { shown, clock, driveId, anatomy } from "./media.js";
 export function cinema() {
   const d = $("#cinema"), ar = $("#archive-view"), screen = $("#ci-screen"), sound = $("#ci-sound"), map = $("#ci-map"); let now = null, from = null, pushed = 0, loud = false;
   const get = (id) => shown.find((f) => f.id === id), vid = () => $("video", screen);
@@ -21,6 +21,9 @@ export function cinema() {
     sound.hidden = $("#ci-full").hidden = $("#ci-map-wrap").hidden = !!id;
     const t = [0, ...f.cuts, f.seconds];
     map.replaceChildren(...t.slice(0, -1).map((a, i) => { const b = document.createElement("button"); b.type = "button"; b.style.flexGrow = (t[i + 1] - a).toFixed(1); b.setAttribute("aria-label", `Shot ${i + 1}, ${clock(a)}`); b.onclick = () => { const v = vid(); v.currentTime = a + 0.05; v.play().catch(() => {}); }; return b; }));
+    const z = anatomy(f); $("#ci-ana").replaceChildren(...[["Shots", z.shots], ["Average shot", `${z.average.toFixed(1)} sec`], ["First cut at", `${z.opening.toFixed(1)} sec`]].map(([k, v]) => { const r = document.createElement("div"); r.append(Object.assign(document.createElement("dt"), { textContent: k }), Object.assign(document.createElement("dd"), { textContent: v })); return r; }));
+    // Goal, challenge and process appear only when they are filled in for a film in media.mjs.
+    $("#ci-case").replaceChildren(...[["The goal", f.goal], ["The challenge", f.challenge], ["The process", f.process]].filter((x) => x[1]).map(([k, v]) => { const p = document.createElement("p"); p.append(Object.assign(document.createElement("b"), { textContent: `${k}. ` }), v); return p; }));
     const look = $("#ci-look"); look.hidden = !f.look.length; look.open = false;
     $("#ci-notes").replaceChildren(...f.look.map((x) => Object.assign(document.createElement("li"), { textContent: x }))); $("#ci-strip").style.backgroundImage = `url(media/${f.id}-scrub.webp)`;
   };

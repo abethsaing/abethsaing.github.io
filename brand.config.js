@@ -3,6 +3,8 @@ export const brand = {
   name: "Abeth Saing",
   role: "Independent Video Editor & Creative Visual Storyteller",
   tagline: "Raw Footage. Refined Stories.",
+  // Free visitor counts without cookies: make an account at goatcounter.com and put its code here. Empty means nothing is measured.
+  analytics: { goatcounter: "" },
   siteUrl: "https://abethsaing.github.io", // e.g. "https://yourdomain.com". When set, the build adds canonical, sitemap and robots.
   contact: {
     whatsappDisplay: "0895320239032",

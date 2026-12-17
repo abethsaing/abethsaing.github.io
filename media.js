@@ -59,3 +59,8 @@ export const driveId = (s) => (/^https:\/\/(?:drive|docs)\.google\.com\//.test(s
 export const shown = films.filter((f) => f.visible);
 export const featured = shown.filter((f) => f.featured);
 export const clock = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
+
+// Showreel: passages from the finished films, in seconds. Change film, from and to, then rebuild.
+export const reel = [{ film: "jirly", from: 5.2, to: 9.4 }, { film: "newborn", from: 0, to: 3.6 }, { film: "valove", from: 14.4, to: 18.4 }, { film: "caregiver", from: 0, to: 3.6 }, { film: "padel", from: 0.4, to: 4.2 }, { film: "assessor", from: 14.2, to: 18 }, { film: "bali", from: 3.4, to: 7.4 }, { film: "babysitter", from: 8.2, to: 12.4 }, { film: "jirly", from: 26, to: 30.5 }];
+// What can be counted in an edit, from its real cuts.
+export const anatomy = (f) => { const shots = f.cuts.length + 1; return { shots, average: f.seconds / shots, opening: f.cuts[0] ?? f.seconds }; };
