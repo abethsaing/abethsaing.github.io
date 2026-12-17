@@ -1,4 +1,4 @@
-export const sections = [["intro", "Opening"], ["work", "Work"], ["lab", "Editing lab"], ["services", "Services"], ["about", "About"], ["wall", "Reviews"], ["packages", "Packages"], ["pricing", "Pricing"], ["contact", "Let's talk"]];
+export const sections = [["intro", "Opening"], ["work", "Work"], ["lab", "Editing lab"], ["services", "Services"], ["about", "About"], ["wall", "Experience wall"], ["packages", "Packages"], ["pricing", "Pricing"], ["contact", "Let's talk"]];
 
 // slot: which example film sits beside the service (see slots.services in media.mjs). need: what the estimator preselects.
 export const services = [
