@@ -1,5 +1,5 @@
 // Keeps the app available offline. Only controls its own folder.
-const VERSION = "kinetik-d01d7de27e47";
+const VERSION = "kinetik-3efdb48f8cce";
 const FILES = [
  "./",
  "./app.webmanifest",
@@ -65,14 +65,16 @@ const FILES = [
  "./assets/english-hear.onnx-DuUDsK0N.gz",
  "./assets/english-write.onnx-B-x-88KQ.gz",
  "./assets/face-CA6XEJn3.onnx",
- "./assets/index-D6mXOa4j.css",
- "./assets/index-lG8QJulC.js",
- "./assets/mediabunny-aac-encoder-BDKWRiNS.js",
+ "./assets/index-C6WSmYOW.js",
+ "./assets/index-MwU4sekz.css",
+ "./assets/mediabunny-aac-encoder-CE2bqBlQ.js",
  "./assets/ort-wasm-simd-threaded.mjs-ywJb5vdp.gz",
  "./assets/ort-wasm-simd-threaded.wasm-CK5kpvAj.gz",
  "./assets/person-CEsJsIfv.onnx",
- "./assets/speech.json-CLa3L8_W.gz",
+ "./assets/speech.json-COHxEgmr.gz",
  "./assets/timing.onnx-Bgjo6cRX.gz",
+ "./assets/turbo-hear.onnx-B0hmU1WV.gz",
+ "./assets/turbo-write.onnx-CPm7Z5Hh.gz",
  "./assets/vocab.json-D3QFYJPw.gz",
  "./assets/words.txt-Djovf8kJ.gz",
  "./icon-128.png",
