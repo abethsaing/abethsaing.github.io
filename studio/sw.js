@@ -1,5 +1,5 @@
 // Keeps the app available offline. Only controls its own folder.
-const VERSION = "kinetik-0f8a19129f85";
+const VERSION = "kinetik-6d65c79d8034";
 const FILES = [
  "./",
  "./app.webmanifest",
@@ -95,9 +95,9 @@ const FILES = [
  "./assets/english-hear.onnx-DuUDsK0N.gz",
  "./assets/english-write.onnx-B-x-88KQ.gz",
  "./assets/face-CA6XEJn3.onnx",
- "./assets/index-Bx4KQshy.js",
  "./assets/index-DV7-G90F.css",
- "./assets/mediabunny-aac-encoder-mDyaE813.js",
+ "./assets/index-lBuYgUSq.js",
+ "./assets/mediabunny-aac-encoder-BVHeehP_.js",
  "./assets/ort-wasm-simd-threaded.mjs-ywJb5vdp.gz",
  "./assets/ort-wasm-simd-threaded.wasm-CK5kpvAj.gz",
  "./assets/person-CEsJsIfv.onnx",
@@ -120,7 +120,8 @@ self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches
       .keys()
-      .then((keys) => Promise.all(keys.filter((k) => k.startsWith("kinetik-") && k !== VERSION).map((k) => caches.delete(k))))
+      // The version before stays, for a page that is still open with it.
+      .then((keys) => Promise.all(keys.filter((k) => k.startsWith("kinetik-") && k !== VERSION).slice(0, -1).map((k) => caches.delete(k))))
       .then(() => self.clients.claim()),
   );
 });
@@ -139,7 +140,10 @@ self.addEventListener("fetch", (event) => {
   const { request } = event;
   const url = new URL(request.url);
   if (request.method !== "GET" || url.origin !== location.origin || !url.href.startsWith(self.registration.scope)) return;
-  const stored = () => caches.match(request.mode === "navigate" ? "./index.html" : request, { ignoreSearch: true });
+  const stored = async () => {
+    const wanted = request.mode === "navigate" ? "./index.html" : request;
+    return (await (await caches.open(VERSION)).match(wanted, { ignoreSearch: true })) ?? caches.match(wanted, { ignoreSearch: true });
+  };
   event.respondWith(
     (async () => {
       // The page itself: newest first, so updates arrive. The rest has a
